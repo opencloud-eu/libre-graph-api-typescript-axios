@@ -55,7 +55,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **renewGuestLink**
-> renewGuestLink(guestLinkRenewRequest)
+> GuestLinkRenewResponse renewGuestLink(guestLinkRenewRequest)
 
 Renew a guest link. When the request carries a valid guest session cookie (possibly expired), a new link token and PIN are generated, the renewal event is published so the guest can be notified, and the nonce cookie that binds the PIN to the browser is set. Without a valid session the link token is rotated silently: no new PIN is generated, no nonce cookie is set, and the request is rate limited.
 
@@ -87,7 +87,7 @@ const { status, data } = await apiInstance.renewGuestLink(
 
 ### Return type
 
-void (empty response body)
+**GuestLinkRenewResponse**
 
 ### Authorization
 
@@ -102,7 +102,7 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success. The response has an empty body. When a valid session authorized the renewal the renewed nonce is returned in the Set-Cookie header and must be sent back to the verify pin endpoint; a silent renewal (no session) sets no cookie. |  * Set-Cookie - Clears the guest session cookie &#x60;__Host-oc_guest_session&#x60;. <br>  |
+|**200** | Success. The response body reports whether the renewal email contains a PIN (&#x60;withPin&#x60; is true only when a valid session authorized the renewal). When a valid session authorized the renewal the renewed nonce is also returned in the Set-Cookie header and must be sent back to the verify pin endpoint; a silent renewal (no session) sets no cookie. |  * Set-Cookie - Clears the guest session cookie &#x60;__Host-oc_guest_session&#x60;. <br>  |
 |**400** | The request body is malformed or a required field is missing. |  -  |
 |**404** | The guest link record or the referenced share could not be found. |  -  |
 |**409** | The guest link record was updated concurrently; the client should retry the renewal. |  -  |

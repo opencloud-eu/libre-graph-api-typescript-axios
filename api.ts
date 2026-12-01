@@ -1833,6 +1833,19 @@ export interface GuestLinkRenewRequest {
     'permissionId': string;
 }
 /**
+ * Response body of a successful guest link renewal. `withPin` is true exactly when the renewal email contains a PIN, which is the case when a valid guest session authorized the renewal. It is false otherwise, which also covers the case where nothing was sent because the newest link can still be redeemed.
+ * @export
+ * @interface GuestLinkRenewResponse
+ */
+export interface GuestLinkRenewResponse {
+    /**
+     * Whether the renewal email contains a PIN.
+     * @type {boolean}
+     * @memberof GuestLinkRenewResponse
+     */
+    'withPin': boolean;
+}
+/**
  * Response body for a successful guest link authentication: the share (permission) id the guest was invited to and the expiry of the guest session. A session cookie is set via the Set-Cookie header.
  * @export
  * @interface GuestLinkSessionResponse
@@ -10484,7 +10497,7 @@ export const GuestLinksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async renewGuestLink(guestLinkRenewRequest: GuestLinkRenewRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async renewGuestLink(guestLinkRenewRequest: GuestLinkRenewRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GuestLinkRenewResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.renewGuestLink(guestLinkRenewRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['GuestLinksApi.renewGuestLink']?.[localVarOperationServerIndex]?.url;
@@ -10543,7 +10556,7 @@ export const GuestLinksApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        renewGuestLink(guestLinkRenewRequest: GuestLinkRenewRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+        renewGuestLink(guestLinkRenewRequest: GuestLinkRenewRequest, options?: RawAxiosRequestConfig): AxiosPromise<GuestLinkRenewResponse> {
             return localVarFp.renewGuestLink(guestLinkRenewRequest, options).then((request) => request(axios, basePath));
         },
         /**

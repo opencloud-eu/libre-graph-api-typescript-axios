@@ -71,6 +71,7 @@ docs/GroupApi.md
 docs/GroupsApi.md
 docs/GuestLinkError.md
 docs/GuestLinkRenewRequest.md
+docs/GuestLinkRenewResponse.md
 docs/GuestLinkSessionResponse.md
 docs/GuestLinkVerifyPinRequest.md
 docs/GuestLinkVerifyTokenRequest.md
