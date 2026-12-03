@@ -137,7 +137,7 @@ export interface AggregationOption {
      */
     'field': string;
     /**
-     * The number of `searchBucket` resources to be returned. This is optional and only applies to terms and geohash aggregations. For terms aggregations it combines with `bucketDefinition.sortBy` and `bucketDefinition.isDescending` to produce the top N results by count or key; for geohash aggregations it limits the buckets to the top N cells by count. When not specified, all buckets are returned. 
+     * The number of `searchBucket` resources to be returned. This is optional and only applies to terms and geohash aggregations. For terms aggregations it combines with `bucketDefinition.sortBy` and `bucketDefinition.isDescending` to produce the top N results by count or key; for geohash aggregations it limits the buckets to the top N cells by count. When not specified, all buckets are returned.  The server limits how many buckets one request may produce, all aggregations and nesting levels counted. The limit is checked before `size` trims the buckets, so a small `size` does not avoid it. A request above the limit is rejected with `invalidRequest`; narrow the query or the aggregations instead. 
      * @type {number}
      * @memberof AggregationOption
      */
@@ -1718,7 +1718,7 @@ export interface GeoCoordinates {
  */
 export interface GeohashDefinition {
     /**
-     * The geohash length of the returned cells (1-12); higher means finer cells. Required. 
+     * The geohash length of the returned cells (1-12); higher means finer cells. Required.  Each step multiplies the possible cells by 32, so a high precision over a wide area quickly exceeds the bucket limit described on `size`. Clients rendering a map should narrow the query to the visible area as they raise the precision. 
      * @type {number}
      * @memberof GeohashDefinition
      */
